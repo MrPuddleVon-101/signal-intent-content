@@ -10,13 +10,19 @@ import { Explore } from './Explore'
 import { Credits, Legend, Lens } from './Finale'
 import { Hero, Dock } from './Hero'
 import { BreakLab } from './Labs'
-import { Maker } from './Maker'
 import { Nav } from './Nav'
-import { Ladder } from './Ladder'
 import { Atmos } from './Atmos'
+import { ChWhy } from './ChWhy'
+import { ChProduct } from './ChProduct'
+import { ChScience } from './ChScience'
+import { ChCompute } from './ChCompute'
+import { ChUses } from './ChUses'
+import { ChMoney } from './ChMoney'
+import { ChLimits } from './ChLimits'
 import { Signal } from './Signal'
 import { Skin } from './Skin'
 import { ensureAudio, hum, mix, preload } from './sound'
+import { PAPERS } from './lib'
 import { Btn, geo, goTo, measure, startLoop, useFrame, view } from './lib'
 import { scroll } from '../world/shared'
 
@@ -50,7 +56,7 @@ export function App() {
       {noGl && <p className="nogl">3D is not available here. Every signal, score and command still runs.</p>}
       <a className="skip" href="#try" onClick={(e) => { e.preventDefault(); goTo('try') }}>Skip to the experiment</a>
       <Nav />
-      <main><Hero /><Skin /><Stage /><Maker /><Signal /><BreakLab /><Explore /><Ladder /><Atmos /><Lens /><Credits /></main>
+      <main><Hero /><ChWhy /><Stage /><ChProduct /><Skin /><ChScience /><Signal /><ChCompute /><BreakLab /><Explore /><Atmos /><Lens /><ChUses /><ChMoney /><ChLimits /><Credits /></main>
       <MiniBar />
       <SimPanel />
       <Loader />
@@ -67,7 +73,8 @@ function readShare() {
 /** Phones: the gestures stay in reach once the hero has gone. */
 function MiniBar() {
   const ref = useRef<HTMLDivElement>(null), st = useRef('')
-  useFrame(() => { const on = scroll.y > view.h * 1.2 && scroll.y < (geo.break?.top ?? 0) - view.h * 0.6 ? 'true' : 'false'; if (st.current !== on) { st.current = on; ref.current!.dataset.on = on; ref.current!.inert = on === 'false' } })
+  useFrame(() => { const mid = scroll.y + view.h * 0.5, paper = PAPERS.some((id) => geo[id] && mid > geo[id].top && mid < geo[id].top + geo[id].h)
+  const on = !paper && scroll.y > view.h * 1.2 && scroll.y < (geo.break?.top ?? 0) - view.h * 0.6 ? 'true' : 'false'; if (st.current !== on) { st.current = on; ref.current!.dataset.on = on; ref.current!.inert = on === 'false' } })
   return <div className="minibar" ref={ref} data-on="false"><Dock /></div>
 }
 function SimPanel() {

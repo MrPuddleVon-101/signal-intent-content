@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { RING } from '../world/gallery'
+import { APP, RING } from '../world/gallery'
 import { world } from '../world/shared'
 import { Cue, onScreen, progress, useFrame } from './lib'
 import { onCommand } from '../store'
@@ -18,12 +18,12 @@ export function Atmos() {
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: true }); addEventListener('pointerup', up); addEventListener('pointercancel', up)
     return () => { el.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up) }
   }, [])
-  const N = RING.length, at = (k: number) => RING[(i + k + N) % N].c
+  const N = RING.length
   return (
     <section id="atmos" className="film grab" ref={box} style={{ height: '980vh' }} aria-label="A revolving ring of photographs">
       <div className="stick">
         <div className="lens-edge" aria-hidden="true" />
-        <Cue id="atmos" from={0.18} to={0.985} className="in-lens">{i >= 0 && <div className="disp"><span className="d-k">{i + 1} / {RING.length}</span><b key={i}>{RING[i].c}</b><span className="d-n">Next: {at(1)}</span><span className="d-h">Pinch or swipe on the band</span></div>}</Cue>
+        <Cue id="atmos" from={0.18} to={0.985} className="in-lens">{i >= 0 && <div className="disp"><span className="d-k">{i + 1} / {RING.length}</span><b key={i}>{APP[RING[i].n][0]}</b><span className="d-w">{APP[RING[i].n][1]}</span><span className="d-n">Next: {APP[RING[(i + 1) % N].n][0]}</span><span className="d-h">Pinch or swipe on the band to switch apps</span></div>}</Cue>
         <Cue id="atmos" from={0.18} to={0.985} className="at-dock"><Dock /><span className="tiny">Your arm. Or drag the ring.</span></Cue>
       </div>
     </section>

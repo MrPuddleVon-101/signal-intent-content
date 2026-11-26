@@ -53,7 +53,7 @@ export class World {
     this.mobile = matchMedia('(max-width: 820px), (pointer: coarse)').matches
     this.r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' })
     this.r.toneMapping = THREE.NoToneMapping; this.r.outputColorSpace = THREE.LinearSRGBColorSpace
-    this.gallery = new Gallery(this.mobile)
+    this.gallery = new Gallery(this.mobile, false)
     this.post = new Post(this.r, this.mobile ? 2 : 4)
     this.envs = [buildEnvironment(this.r, false), buildEnvironment(this.r, true)]; this.scene.environment = this.envs[0]; this.scene.environmentIntensity = 1
     this.key.position.set(-4, 6, 7); this.back.position.set(5, 2, -6)
@@ -177,7 +177,7 @@ export class World {
     this.portraits.update(s.mi, s.mo)
     this.vel = damp(this.vel, calm ? 0 : scroll.v, 9, dt)
     this.gallery.update(s.la, s.cv, s.yw, this.vel, dt, this.cam, calm ? 0 : pointer.x, calm ? 0 : pointer.y, this.drag)
-    this.reveal.update(this.r, dt, now, s.rv, s.rf, s.rc, ar, pointer.x, pointer.y, calm)
+    this.reveal.update(this.r, dt, now, s.rv, s.rf, s.rc, ar, pointer.x, pointer.y, calm, s.rb, s.rx, s.rl, lit.ground)
     if (s.cv > 0.01 && s.hv > 0.01) {
       const i = this.gallery.facing(s.yw), c = this.gallery.colour(i)
       this.glow.color.setRGB(0.55 + c.x * 0.6, 0.55 + c.y * 0.6, 0.55 + c.z * 0.6); this.glow.intensity = 3.2 * s.cv * s.hv; this.glow.position.copy(this.rig.position).add(this.v.set(-0.6, 2.4, -6))

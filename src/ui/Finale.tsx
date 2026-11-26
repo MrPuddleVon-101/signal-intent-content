@@ -1,6 +1,7 @@
 import { useS } from '../store'
 import { Behind, Cue, goTo, Sup, Title, type SectionId } from './lib'
 import { Dock } from './Hero'
+import { SOURCES } from './sources'
 import { LensHud } from './LensHud'
 import { word } from './Figures'
 
@@ -22,12 +23,6 @@ export function Lens() {
   )
 }
 
-const SOURCES: [string, string, string, string][] = [
-  ['Meta Ray-Ban Display: AI Glasses With an EMG Wristband', 'Meta, 17 September 2025', 'https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/', 'Supports: pinch and thumb swipe as examples, the wristband translating muscle signals into commands for the glasses, and the out-of-the-box claim.'],
-  ['EMG Wristbands and Technology', 'Meta', 'https://www.meta.com/emerging-tech/emg-wearable-technology/', 'Supports: sensing muscle activity at the wrist, processing EMG on-device, and not needing hands inside a camera’s view.'],
-  ['A generic non-invasive neuromotor interface for human-computer interaction', 'Kaifosh, Reardon and CTRL-labs at Reality Labs. Nature 645, 702 to 711 (2025)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12443603/', 'Supports: what sEMG measures, 16 bipolar channels at 2 kHz on a research device, nine gestures, model type, participant range, variability across people and wearings, and the 16% personalisation result.'],
-  ['generic-neuromotor-interface, code and dataset', 'Meta Reality Labs, CC BY-NC 4.0', 'https://github.com/facebookresearch/generic-neuromotor-interface', 'Supports: availability and licence of the research data. No recordings are redistributed here.'],
-]
 const LIMITS = ['Muscle sources, tissue, contacts and noise are synthetic.', 'The arm, hand, band and glasses are generic geometry, not measured or verified products.', 'Eight contacts is our choice. The consumer layout is unknown to us.', 'The filter, features and template classifier are deliberately small.', 'No electrodes are involved. Nothing on this page reads your real muscles.', 'Scores are template comparisons. No accuracy is claimed for any product.']
 
 const ROWS: [string, React.ReactNode, string][] = [

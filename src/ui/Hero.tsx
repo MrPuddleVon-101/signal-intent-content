@@ -30,17 +30,19 @@ export function Hero() {
       } }
     : { t: 'See why', f: () => goTo('skin', 0.16) }
   return (
-    <section id="try" className="film" style={{ height: '560vh' }}>
+    <section id="try" className="film" style={{ height: '420vh' }}>
       <div className="stick">
-        <Behind><Title id="try" from={-1} to={0.1} as="h1" className="hero-title" text={'Your fingers move.\nYour wrist\ngives them away.'} /></Behind>
+        <Title id="try" from={-1} to={0.1} as="h1" className="hero-title" text={'Your fingers move.\nYour wrist\ngives them away.'} />
         <Cue id="try" from={-1} to={0.1} className="hero-foot">
           <div className="hf-l"><Dock first /><div className="nextrow">{next ? <Btn kind="line" onClick={next.f}>{next.t}</Btn> : <p className="tiny">Interactive teaching model</p>}</div></div>
           <div className={`hf-m ${trial ? 'on' : ''}`}><LiveTraces /></div>
           <div className="hf-r"><LensHud />
             <div className="verb" aria-hidden="true">{trial && done ? <div key={trial.id} className={e ? 'hit' : 'no'}><b>{word(e)}</b><span>{ba && calibrated && shifted ? `same pinch ${fmt(ba.b)}, now ${fmt(ba.a)}` : e ? `match ${fmt(trial.decision.scores[trial.decision.ranked[0]])}` : 'No confident command'}</span></div> : <p className="tiny">Illustrative glasses display</p>}</div></div>
         </Cue>
-        <Title id="try" from={0.28} to={0.53} className="fr-l xs dark" text={'Fingers are\npulled from\nthe forearm.'} />
-        <Title id="try" from={0.36} to={0.53} className="fr-r xs dark" text={'So listen\nat the wrist.'} />
+        <Cue id="try" from={-1} to={0.12} className="rv-hint hero-hint"><span>Sweep across his face</span></Cue>
+        <Cue id="try" from={-1} to={0.12} className="hero-credit"><p className="tiny">Mark Zuckerberg. Photo Jeff Sainlar, CC BY-SA 4.0. Glasses composited in by us. Band and hand: our conceptual 3D model.</p></Cue>
+        <Title id="try" from={0.4} to={0.78} className="fr-l xs dark" text={'In 2025, Meta\nput a screen\nin glasses.'} />
+        <Title id="try" from={0.48} to={0.78} className="fr-r xs dark" text={'Then it had\nto invent\nthe mouse.'} />
         <div className="sr" aria-live="polite">{done && trial ? `${e ?? 'No confident command. The glasses do nothing.'} ${trial.decision.reason} Focus on ${CARDS[glasses.focus]}${glasses.selected !== null ? ', opened' : ''}. The band does not need to see your fingers. It recognises a pattern at your wrist.` : ''}</div>
       </div>
     </section>

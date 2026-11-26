@@ -1,4 +1,6 @@
-# Signal / Intent
+# Signal / Intent: content edition
+
+The long-form, academic version of the film: seven chapters (problem, product, science, computational thinking, uses, costs and economics, limits and law) with 20 numbered figures and 21 sources, written so a non-specialist can follow it. Research notes and every number with its source: `docs/RESEARCH.md`. The visual edition lives at https://github.com/MrPuddleVon-101/signal-intent .
 
 **A visitor tries a tiny finger gesture, watches simulated electrical activity change around a wristband, sees an independently implemented decoder turn that pattern into a command, then learns why moving the band can confuse the decoder.**
 

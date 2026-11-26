@@ -4,7 +4,7 @@ import { geo, Glass, goTo, lenis, SECTIONS, useFrame, view, type SectionId } fro
 import { scroll } from '../world/shared'
 import { ensureAudio } from './sound'
 
-const LINKS: [string, SectionId, number][] = [['try it', 'try', 0], ['inside', 'skin', 0.16], ['break it', 'break', 0.1], ['explore', 'explore', 0], ['sources', 'credits', 0.1]]
+const LINKS: [string, SectionId, number][] = [['why', 'why', 0], ['product', 'band', 0], ['science', 'skin', 0.16], ['computing', 'compute', 0], ['uses', 'atmos', 0.2], ['money', 'money', 0], ['sources', 'credits', 0]]
 /** Open at the top of the film. Folds into a single bead of glass that carries the live signal. */
 export function Nav() {
   const [open, setOpen] = useState(true), [pinned, setPinned] = useState(false), [here, setHere] = useState<string>('try')
@@ -33,7 +33,7 @@ export function Nav() {
         <button className="bead" aria-expanded={shown} aria-label={shown ? 'Fold menu' : 'Open menu'} onClick={toggle}><canvas ref={bead} style={{ width: 56, height: 56 }} /></button>
         <div className="nav-inner" inert={!shown}>
           <a className="brand" href="#try" onClick={(e) => { e.preventDefault(); go('try', 0) }}>signal<i>/</i>intent</a>
-          <nav aria-label="Film">{LINKS.map(([l, id, p]) => <a key={id} className="roll" data-t={l} href={`#${id}`} aria-current={here === id || (id === 'skin' && (here === 'maker' || here === 'band' || here === 'signal')) || (id === 'explore' && (here === 'lens' || here === 'ladder' || here === 'atmos')) ? 'step' : undefined} onClick={(e) => { e.preventDefault(); go(id, p) }}><span>{l}</span></a>)}</nav>
+          <nav aria-label="Film">{LINKS.map(([l, id, p]) => <a key={id} className="roll" data-t={l} href={`#${id}`} aria-current={here === id || (id === 'band' && here === 'product') || (id === 'skin' && (here === 'science' || here === 'signal')) || (id === 'compute' && (here === 'break' || here === 'explore')) || (id === 'atmos' && (here === 'lens' || here === 'uses')) || (id === 'credits' && here === 'limits') ? 'step' : undefined} onClick={(e) => { e.preventDefault(); go(id, p) }}><span>{l}</span></a>)}</nav>
           <div className="nav-tools">
             <button onClick={() => store.setState({ panel: 'simulated' })}>What is simulated?</button>
             <button className="ico" aria-pressed={sound} aria-label={sound ? 'Turn the sound off' : 'Turn the sound on'} onClick={() => { ensureAudio(); store.setState({ sound: !sound }) }}><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z" fill="currentColor" stroke="none" />{sound ? <path d="M16 9c1.6 1.6 1.6 4.400 0 6M18.500 6.500c3 3 3 8 0 11" /> : <path d="M17 10l4 4m0-4l-4 4" />}</svg></button>

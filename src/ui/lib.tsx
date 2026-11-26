@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Lenis from 'lenis'
-import { store } from '../store'
+import { store, tick } from '../store'
 import { glassEls, scroll, world } from '../world/shared'
 import { clamp } from '../world/math'
 
@@ -17,7 +17,7 @@ const loop = (now: number) => {
   const y = lenis ? lenis.animatedScroll : window.scrollY
   scroll.v = y - scroll.y; scroll.y = y
   fns.forEach((f) => f(now, dt))
-  if (store.getState().worldReady && !store.getState().noWebgl) world.w?.frame(now)
+  if (store.getState().worldReady && !store.getState().noWebgl) { if (paperCovers()) tick(now); else world.w?.frame(now) }
   requestAnimationFrame(loop)
 }
 export function startLoop() {
@@ -29,7 +29,10 @@ export function startLoop() {
 export function useFrame(f: Fn) { const r = useRef(f); r.current = f; useEffect(() => { const g: Fn = (n, d) => r.current(n, d); fns.add(g); return () => { fns.delete(g) } }, []) }
 
 /* ------------ section geometry, measured only when the page changes size ------------ */
-export const SECTIONS = ['try', 'skin', 'band', 'maker', 'signal', 'break', 'explore', 'ladder', 'atmos', 'lens', 'credits'] as const
+export const SECTIONS = ['try', 'why', 'band', 'product', 'skin', 'science', 'signal', 'compute', 'break', 'explore', 'atmos', 'lens', 'uses', 'money', 'limits', 'credits'] as const
+/** Chapters are opaque paper. While one fills the screen, the film does not need to be drawn. */
+export const PAPERS = ['why', 'product', 'science', 'compute', 'uses', 'money', 'limits', 'credits'] as const
+export function paperCovers() { for (const id of PAPERS) { const g = geo[id]; if (g && scroll.y >= g.top + 2 && scroll.y + view.h <= g.top + g.h - 2) return true } return false }
 export type SectionId = (typeof SECTIONS)[number]
 export const geo: Record<string, { top: number; h: number }> = {}
 export const view = { w: 1, h: 1, doc: 1 }

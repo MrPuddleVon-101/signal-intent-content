@@ -10,6 +10,8 @@ const ALL: Record<string, Pic> = {
 /** rungs, top to bottom */
 export const RUNGS = ['col_1', 'col_5', 'col_3', 'col_9', 'col_8', 'col_2'].map((k, i) => { const p = ALL[k], w = [8.6, 7, 6.8, 7, 7, 7.6][i]; return { ...p, w, x: [0, 2.7, -2.5, 2.5, -2.3, 0][i], y: -i * 6.1, z: [0, -0.5, 0.2, -0.3, 0.3, 0][i], rz: [0, -0.045, 0.05, -0.04, 0.045, 0][i] } })
 export const RING = ['col_0', 'col_11', 'col_10', 'col_12', 'col_7', 'hero'].map((k) => ALL[k])
+/** In first person, each screen is one thing the glasses do, and how your hand does it. */
+export const APP: Record<string, [string, string]> = { col_0: ['Your kit', 'Glasses with a screen, band on your wrist.'], col_11: ['Camera', 'Preview, zoom and share what you see.'], col_10: ['Live captions', 'Words appear as people talk to you.'], col_12: ['Meta AI', 'Ask, then swipe through the answer.'], col_7: ['Directions', 'The next turn, without a phone.'], hero: ['The display', 'Right lens, 600 by 600 pixels.'] }
 export const TOP = -200, FLOOR = TOP - 42, HOLE = 4.6, DEEP = TOP - 112, RAD = 12.4, SH = 6.1, STEP = (Math.PI * 2) / RING.length, ARC = STEP * 0.86
 const cover = `vec2 cov(vec2 u,float ia,float pa){u-=.5;if(ia>pa)u.x*=pa/ia;else u.y*=ia/pa;return u+.5;}`
 export class Gallery {
@@ -24,10 +26,10 @@ export class Gallery {
   private ray = new THREE.Raycaster(); private m2 = new THREE.Vector2()
   private tick = 0; private hitL?: THREE.Intersection; private hitS?: THREE.Intersection
   hover = -1; spin = 0; spinV = 0
-  constructor(low: boolean) {
+  constructor(low: boolean, withLadder = true) {
     const pr: Promise<unknown>[] = [], cache = new Map<string, THREE.Texture>(), tex = (n: string) => { let t = cache.get(n); if (!t) { t = photo(`./img/real/${n}.webp`, pr); cache.set(n, t); this.textures.push(t) } return t }
     this.ladder.position.y = TOP
-    RUNGS.forEach((p) => {
+    if (withLadder) RUNGS.forEach((p) => {
       const h = p.w / p.a, m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, uniforms: { t: { value: tex(p.n) }, sz: { value: new THREE.Vector2(p.w, h) }, vel: { value: 0 }, hv: { value: 0 }, pt: { value: new THREE.Vector2() }, par: { value: 0 } },
         vertexShader: `varying vec2 v;varying float vz;uniform vec2 sz;uniform float vel,hv;uniform vec2 pt;void main(){v=uv;vec3 p=position;vec2 q=uv-.5;
           p.z-=dot(q,q)*1.5;p.z+=sin((uv.y-.5)*3.14)*vel*1.6;p.y+=(1.-cos(q.x*2.6))*vel*2.2;p.z+=hv*.5*exp(-dot(uv-pt,uv-pt)*7.);vz=p.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
