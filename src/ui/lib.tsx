@@ -29,7 +29,7 @@ export function startLoop() {
 export function useFrame(f: Fn) { const r = useRef(f); r.current = f; useEffect(() => { const g: Fn = (n, d) => r.current(n, d); fns.add(g); return () => { fns.delete(g) } }, []) }
 
 /* ------------ section geometry, measured only when the page changes size ------------ */
-export const SECTIONS = ['try', 'why', 'band', 'product', 'skin', 'science', 'signal', 'compute', 'break', 'explore', 'atmos', 'lens', 'uses', 'money', 'limits', 'credits'] as const
+export const SECTIONS = ['try', 'why', 'band', 'product', 'skin', 'science', 'compute', 'break', 'explore', 'atmos', 'lens', 'uses', 'money', 'limits', 'credits'] as const
 /** Chapters are opaque paper. While one fills the screen, the film does not need to be drawn. */
 export const PAPERS = ['why', 'product', 'science', 'compute', 'uses', 'money', 'limits', 'credits'] as const
 export function paperCovers() { for (const id of PAPERS) { const g = geo[id]; if (g && scroll.y >= g.top + 2 && scroll.y + view.h <= g.top + g.h - 2) return true } return false }

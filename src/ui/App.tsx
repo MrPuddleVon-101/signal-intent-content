@@ -19,7 +19,6 @@ import { ChCompute } from './ChCompute'
 import { ChUses } from './ChUses'
 import { ChMoney } from './ChMoney'
 import { ChLimits } from './ChLimits'
-import { Signal } from './Signal'
 import { Skin } from './Skin'
 import { ensureAudio, hum, mix, preload } from './sound'
 import { PAPERS } from './lib'
@@ -59,7 +58,7 @@ export function App() {
       {noGl && <p className="nogl">3D is not available here. Every signal, score and command still runs.</p>}
       <a className="skip" href="#try" onClick={(e) => { e.preventDefault(); goTo('try') }}>Skip to the experiment</a>
       <Nav />
-      <main><Hero /><ChWhy /><Stage /><ChProduct /><Skin /><ChScience /><Signal /><ChCompute /><BreakLab /><Explore /><Atmos /><Lens /><ChUses /><ChMoney /><ChLimits /><Credits /></main>
+      <main><Hero /><ChWhy /><Stage /><ChProduct /><Skin /><ChScience /><ChCompute /><BreakLab /><Explore /><Atmos /><Lens /><ChUses /><ChMoney /><ChLimits /><Credits /></main>
       <MiniBar />
       <SimPanel />
       <Loader />

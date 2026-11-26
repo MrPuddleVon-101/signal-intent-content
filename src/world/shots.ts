@@ -21,10 +21,11 @@ const A0 = [0.2, 0.35, 0.5, 0.65, 0.8, 0.95]
 export const POV: Partial<ShotState> = { hv: 1, bf: 0, skin: 1, fib: 0.16, ax: 1.2, ay: D + 1.35, az: 4.6, as: 0.5, ap: 0.25, arx: -0.6, ary: 2.6, arz: 0.15 }
 const ring = (i: number, o: Partial<ShotState> = {}): Partial<ShotState> => ({ cv: 1, ...POV, cx: 0, cy: D + 2.1, cz: 8.4, tx: 0, ty: D + 2.35, tz: -RAD, fov: 36, yw: -i * STEP, ...o })
 export const SHOTS: Shot[] = [
+  { at: 'science', p: 0.5, s: { cz: 12, ...OFF } },
+  { at: 'compute', p: 0.5, s: { ...ON, cx: -0.4, cy: 0.6, cz: 8.2, fx: -0.46, fy: -0.02, arx: -0.2, ary: P - 0.2, arz: -1.28 }, m: { cz: 17, fx: 0, fy: 0.5 } },
   // behind each chapter page the film moves on to its next scene, so nothing is half-way when the page leaves
   { at: 'why', p: 0.5, s: { cx: 0.5, cy: -0.35, cz: 2.5, ty: 0.12, fov: 34, brx: 2.9, bry: P - 0.6, roll: 6.2832 }, m: { cz: 4 } },
   { at: 'product', p: 0.5, s: { ...ON, cx: -8.2, cy: 0.5, cz: 2.2, tx: -1.5, fov: 40, arx: -0.2 }, m: { fov: 60 } },
-  { at: 'science', p: 0.5, s: { cz: 14.8, fx: 0.02, fy: -0.07, wv: 1, bx: -6.15, brx: 14.2, bry: P * 2 + 1.15, bs: 1.25, roll: 6.2832 }, m: { cz: 34, fx: 0, fy: 0 } },
   // beat 1: the hand and the band, the title beside them
   { at: 'try', p: 0, s: HERO, m: HM },
   { at: 'try', p: 0.1, s: { ...HERO, arx: 2.75 }, m: HM },
@@ -70,14 +71,6 @@ export const SHOTS: Shot[] = [
   { at: 'band', p: 0.93, s: { cx: 0, cy: 0.6, cz: 7.6, fov: 32, brx: 7.8, bry: P * 2 + 0.7, ex: 0.5, xr: 1, roll: 6.2832 }, m: { cz: 20 } },
   { at: 'band', p: 1, s: { cx: 0, cy: 0.2, cz: 6.4, fov: 32, brx: 8.4, bry: P * 2 + 1.1, xr: 0, roll: 6.2832 }, m: { cz: 14 } },
   // its eight contacts speak
-  { at: 'signal', p: 0.1, s: { cz: 14.8, fx: 0.02, fy: -0.07, wv: 1, bx: -6.15, brx: 14.2, bry: P * 2 + 1.15, bs: 1.25, roll: 6.2832 }, m: { cz: 34, fx: 0, fy: 0 } },
-  { at: 'signal', p: 0.22, s: { cz: 14.1, fx: 0.02, fy: -0.07, wv: 1, bx: -6.15, brx: 15, bry: P * 2 + 1.15, bs: 1.25, roll: 6.2832 }, m: { cz: 34, fx: 0, fy: 0 } },
-  { at: 'signal', p: 0.4, s: { cx: 5.6, cy: 5, cz: 10.6, ty: -0.4, fov: 32, fx: 0.14, fy: -0.04, tr: 1, ...OFF, bx: -9, brx: 16, roll: 6.2832 }, m: { cx: 14, cy: 12, cz: 25, fx: 0 } },
-  { at: 'signal', p: 0.53, s: { cx: -5, cy: 4.6, cz: 10.6, ty: -0.4, fov: 32, fx: 0.14, fy: -0.04, tr: 1, ...OFF, roll: 6.2832 }, m: { cx: -13, cy: 12, cz: 25, fx: 0 } },
-  { at: 'signal', p: 0.62, s: { cx: 0, cy: 14, cz: 1.2, ty: -0.6, fov: 34, tr: 1, ...OFF, roll: 6.2832 + P / 2 }, m: { cy: 24 } },
-  { at: 'signal', p: 0.73, s: { cx: 2.4, cy: 1.4, cz: 12.6, fov: 32, fx: 0.04, fy: 0.12, tw: 1, ...OFF, roll: 6.2832 }, m: { cz: 34, fx: 0, fy: 0 } },
-  { at: 'signal', p: 0.84, s: { cx: -0.6, cy: 0.9, cz: 12.2, fov: 32, fx: 0.04, fy: 0.12, tw: 1, ...OFF, roll: 6.2832 }, m: { cz: 34, fx: 0, fy: 0 } },
-  { at: 'signal', p: 0.97, s: { cx: -0.6, cy: 0.9, cz: 10.4, fov: 32, ...OFF, roll: 6.2832 } },
   { at: 'break', p: 0.1, s: { ...ON, cx: -0.4, cy: 0.6, cz: 8.2, fx: -0.46, fy: -0.02, arx: -0.2, ary: P - 0.2, arz: -1.28 }, m: { cz: 17, fx: 0, fy: 0.5 } },
   { at: 'break', p: 0.99, s: { ...ON, cx: -0.7, cy: 0.5, cz: 7.8, fx: -0.46, fy: -0.02, arx: -0.1, ary: P - 0.25, arz: -1.28 }, m: { cz: 14, fx: 0, fy: 2.4 } },
   { at: 'explore', p: 0.2, s: { cz: 12, ...OFF } },

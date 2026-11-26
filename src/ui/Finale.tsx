@@ -5,7 +5,7 @@ import { SOURCES } from './sources'
 import { LensHud } from './LensHud'
 import { word } from './Figures'
 
-const STEPS: [string, SectionId, number][] = [['Finger motion', 'try', 0], ['Muscle activity', 'skin', 0.2], ['Sensor pattern', 'signal', 0.34], ['Command', 'signal', 1]]
+const STEPS: [string, SectionId, number][] = [['Finger motion', 'try', 0], ['Muscle activity', 'skin', 0.2], ['Sensor pattern', 'compute', 0], ['Command', 'break', 0]]
 export function Lens() {
   const last = useS((s) => s.glasses.lastEvent)
   return (
