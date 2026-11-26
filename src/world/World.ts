@@ -93,7 +93,7 @@ export class World {
   }
   measure = () => {
     const portrait = this.w / this.h < 0.9
-    this.anchors = SHOTS.flatMap((sh) => { const el = document.getElementById(sh.at); return el ? [{ y: el.offsetTop + sh.p * Math.max(1, el.offsetHeight - this.h), s: { ...BASE, ...sh.s, ...(portrait ? sh.m : {}) } }] : [] })
+    this.anchors = SHOTS.flatMap((sh) => { const el = document.getElementById(sh.at); return el ? [{ y: el.offsetTop + sh.p * Math.max(1, el.offsetHeight - this.h), s: { ...BASE, ...sh.s, ...(portrait ? sh.m : {}) } }] : [] }).sort((a, b) => a.y - b.y)
     // One continuous move. Monotone cubic tangents: no stop at every key, and never an overshoot.
     const A = this.anchors, n = A.length
     this.slope = A.map(() => ({ ...BASE }))

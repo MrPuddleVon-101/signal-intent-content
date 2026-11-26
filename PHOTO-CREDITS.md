@@ -6,3 +6,5 @@
 | col_0 to col_12, hero | Meta press images, 2364 px copies from https://www.dezeen.com/2025/09/19/meta-ray-ban-display-ai-smart-glasses/ | Meta press use. Not openly licensed, clear before publishing |
 | semg | Meta press image of the research wristband, 2364 px copy from Dezeen (July 2025) | Meta press use. Not openly licensed, clear before publishing |
 | demo | Supplied by the team, press photograph | Not cleared |
+| forearm.webp | Gray, Anatomy of the Human Body (1918), plates 415 and 418, via Wikimedia Commons | Public domain |
+| img/fig/* | Downsized copies of the Meta press images above | As above |

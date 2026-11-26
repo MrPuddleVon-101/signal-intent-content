@@ -45,6 +45,9 @@ export function App() {
       world.w = w
       if (import.meta.env.DEV) (window as never as { __w: World }).__w = w
       await w.init(demo); measure()
+      // decode every figure photograph while the visitor is still at the top, so none is decoded mid-scroll
+      const idle = (f: () => void) => ((window as never as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((g: () => void) => setTimeout(g, 400)))(f)
+      idle(() => { document.querySelectorAll<HTMLImageElement>('.paper img').forEach((im, i) => setTimeout(() => { im.loading = 'eager'; void im.decode().catch(() => {}) }, i * 120)) })
     }).catch((e) => { console.error(e); world.w = null; store.setState({ noWebgl: true }) })
   }, [])
   useFrame((n) => { mix(); const s = store.getState(); if (!s.worldReady || s.noWebgl) tick(n) })

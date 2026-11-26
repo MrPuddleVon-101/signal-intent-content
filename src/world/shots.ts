@@ -14,19 +14,27 @@ export const BASE = {
 export type ShotState = typeof BASE
 export interface Shot { at: string; p: number; s: Partial<ShotState>; m?: Partial<ShotState> }
 const P = Math.PI, ON = { hv: 1, bf: 0 }, OFF = { bv: 0 }, H = -P / 2, D = DEEP
-export const HERO: Partial<ShotState> = { ...ON, cx: 0, cy: 0.7, cz: 9.6, tx: 0, ty: 0.86, fx: 0.46, fov: 30, arx: 2.95, ary: P, arz: H, gy: 1, to: 1, rv: 1, rb: 1, rx: 0.17, rl: 1 }
-const HM: Partial<ShotState> = { cz: 21, fx: 0.38, fy: 0.07, rx: 0.1 }
+export const HERO: Partial<ShotState> = { ...ON, cx: 0, cy: 0.7, cz: 9.6, tx: 0, ty: 0.86, fx: 0.3, fov: 30, arx: 2.95, ary: P, arz: H, gy: 1, to: 1 }
+const HM: Partial<ShotState> = { cz: 21, fx: 0.05, fy: 0.07 }
 const A0 = [0.2, 0.35, 0.5, 0.65, 0.8, 0.95]
 /** Underground, you are the one wearing it: your own arm, the band on its wrist, low in the frame. */
 export const POV: Partial<ShotState> = { hv: 1, bf: 0, skin: 1, fib: 0.16, ax: 1.2, ay: D + 1.35, az: 4.6, as: 0.5, ap: 0.25, arx: -0.6, ary: 2.6, arz: 0.15 }
 const ring = (i: number, o: Partial<ShotState> = {}): Partial<ShotState> => ({ cv: 1, ...POV, cx: 0, cy: D + 2.1, cz: 8.4, tx: 0, ty: D + 2.35, tz: -RAD, fov: 36, yw: -i * STEP, ...o })
 export const SHOTS: Shot[] = [
+  // behind each chapter page the film moves on to its next scene, so nothing is half-way when the page leaves
+  { at: 'why', p: 0.5, s: { cx: 0.5, cy: -0.35, cz: 2.5, ty: 0.12, fov: 34, brx: 2.9, bry: P - 0.6, roll: 6.2832 }, m: { cz: 4 } },
+  { at: 'product', p: 0.5, s: { ...ON, cx: -8.2, cy: 0.5, cz: 2.2, tx: -1.5, fov: 40, arx: -0.2 }, m: { fov: 60 } },
+  { at: 'science', p: 0.5, s: { cz: 14.8, fx: 0.02, fy: -0.07, wv: 1, bx: -6.15, brx: 14.2, bry: P * 2 + 1.15, bs: 1.25, roll: 6.2832 }, m: { cz: 34, fx: 0, fy: 0 } },
+  // beat 1: the hand and the band, the title beside them
   { at: 'try', p: 0, s: HERO, m: HM },
-  { at: 'try', p: 0.18, s: { ...HERO, arx: 2.75 }, m: HM },
-  // pan out: the film becomes a print on white paper
-  { at: 'try', p: 0.5, s: { ...HERO, cz: 11.5, cy: 0.9, ty: 0.9, arx: 1.9, fr: 1, to: 0.5 }, m: { ...HM, cz: 22 } },
-  { at: 'try', p: 0.72, s: { ...HERO, cz: 10.8, cy: 0.8, ty: 0.8, arx: 1.2, fr: 1, to: 0.5 }, m: { ...HM, cz: 21 } },
-  { at: 'try', p: 1, s: { ...HERO, arx: 2.4, fr: 0 }, m: HM },
+  { at: 'try', p: 0.1, s: { ...HERO, arx: 2.75 }, m: HM },
+  // beat 2: the film becomes a print on white paper
+  { at: 'try', p: 0.27, s: { ...HERO, cz: 11.5, cy: 0.9, ty: 0.9, fx: 0, arx: 1.9, fr: 1, to: 0.5 }, m: { ...HM, cz: 22, fx: 0 } },
+  { at: 'try', p: 0.4, s: { ...HERO, cz: 10.8, cy: 0.8, ty: 0.8, fx: 0, arx: 1.2, fr: 1, to: 0.5 }, m: { ...HM, cz: 21, fx: 0 } },
+  { at: 'try', p: 0.5, s: { ...HERO, fx: 0, arx: 0.8, fr: 0 }, m: { ...HM, fx: 0 } },
+  // beat 3: the man who put it on, alone in a bright room
+  { at: 'try', p: 0.56, s: { ...HERO, hv: 0, bv: 0, fx: 0, rv: 1, rl: 1, rx: -0.12 }, m: { ...HM, hv: 0, bv: 0, rx: 0 } },
+  { at: 'try', p: 1, s: { ...HERO, hv: 0, bv: 0, fx: 0, rv: 1, rl: 1, rx: -0.12 }, m: { ...HM, hv: 0, bv: 0, rx: 0 } },
   // under the paper of chapter one the camera moves on, unseen
   { at: 'skin', p: 0, s: { ...ON, cx: -8.2, cy: 0.5, cz: 2.2, tx: -1.5, fov: 40, arx: -0.2 }, m: { fov: 60 } },
   { at: 'skin', p: 0.12, s: { ...ON, cx: -4.6, cy: 0.12, cz: 0.2, tx: 2, fov: 62, fib: 0.9, roll: 0.35 } },
@@ -46,10 +54,17 @@ export const SHOTS: Shot[] = [
   // it opens along its own axis
   { at: 'band', p: 0.53, s: { cx: 0.35, cy: 0.9, cz: 7.4, tx: 0.2, ty: 0.15, fov: 30, brx: 6.1, bry: P * 2 - 0.2, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 25 } },
   { at: 'band', p: 0.58, s: { cx: 0.3, cy: 0.8, cz: 7.1, tx: 0.2, ty: 0.15, fov: 30, brx: 6.2, bry: P * 2 - 0.18, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 25 } },
-  { at: 'band', p: 0.65, s: { cx: -2.5, cy: 0.5, cz: 3.5, tx: -1.5, fov: 34, fy: 0.2, brx: 6.4, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 + 0.14 }, m: { cz: 7.5 } },
-  { at: 'band', p: 0.73, s: { cx: 0.1, cy: -0.5, cz: 3.2, tx: 0.25, fov: 34, fy: 0.2, brx: 6.6, bry: P * 2, ex: 1, lt: 1, roll: 6.2832 - 0.1 }, m: { cz: 7.5 } },
-  { at: 'band', p: 0.81, s: { cx: 2.5, cy: 0.5, cz: 3.0, tx: 1.75, fov: 34, fy: 0.2, brx: 6.9, bry: P * 2 + 0.12, ex: 1, lt: 1, roll: 6.2832 + 0.1 }, m: { cz: 7.5 } },
-  // cut: lights out, x-ray
+  // each part in turn, on the left; its analysis on the right
+  { at: 'band', p: 0.633, s: { cx: -2.95, cy: 0.55, cz: 3.9, tx: -1.90, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.30, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.664, s: { cx: -2.70, cy: 0.40, cz: 3.9, tx: -1.90, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.38, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.678, s: { cx: -1.87, cy: 0.55, cz: 3.9, tx: -0.82, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.46, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.704, s: { cx: -1.62, cy: 0.40, cz: 3.9, tx: -0.82, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.54, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.718, s: { cx: -0.95, cy: 0.55, cz: 3.9, tx: 0.10, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.62, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.739, s: { cx: -0.70, cy: 0.40, cz: 3.9, tx: 0.10, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.70, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.753, s: { cx: -0.11, cy: 0.55, cz: 3.9, tx: 0.94, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.78, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.779, s: { cx: 0.14, cy: 0.40, cz: 3.9, tx: 0.94, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.86, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.793, s: { cx: 0.90, cy: 0.55, cz: 3.9, tx: 1.95, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 6.94, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
+  { at: 'band', p: 0.839, s: { cx: 1.15, cy: 0.40, cz: 3.9, tx: 1.95, ty: 0.05, fov: 34, fx: -0.44, fy: 0.04, brx: 7.02, bry: P * 2 - 0.1, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 6.6, fx: 0, fy: 0.3 } },
   { at: 'band', p: 0.852, s: { cx: 1.2, cy: 0.8, cz: 5, tx: 0.8, fov: 32, brx: 7, bry: P * 2 + 0.14, ex: 1, lt: 1, roll: 6.2832 }, m: { cz: 14 } },
   { at: 'band', p: 0.862, s: { cx: 0.9, cy: 0.8, cz: 5.6, tx: 0.6, fov: 32, brx: 7.05, bry: P * 2 + 0.14, ex: 1, xr: 1, roll: 6.2832 }, m: { cz: 16 } },
   { at: 'band', p: 0.93, s: { cx: 0, cy: 0.6, cz: 7.6, fov: 32, brx: 7.8, bry: P * 2 + 0.7, ex: 0.5, xr: 1, roll: 6.2832 }, m: { cz: 20 } },
@@ -76,7 +91,7 @@ export const SHOTS: Shot[] = [
   { at: 'lens', p: 0.34, s: { ...OFF, cz: 12 } },
   { at: 'lens', p: 0.6, s: { ...ON, hv: 0, bv: 0, cx: 0, cy: 0.6, cz: 13, ty: 0.6, arx: 2.2, arz: H } },
   { at: 'lens', p: 0.64, s: { ...ON, cx: 0, cy: 0.6, cz: 12, ty: 0.6, fx: 0.3, arx: 2.3, ary: P, arz: H, gy: 0.5 }, m: { cz: 16, fx: 0 } },
-  { at: 'lens', p: 0.78, s: { ...HERO, cz: 9.4, fx: 0.4, arx: 2.7, gy: 1 }, m: { cz: 18, fx: 0, fy: 0 } },
-  { at: 'lens', p: 1, s: { ...HERO, cz: 9, fx: 0.4, arx: 3.3, gy: 1 }, m: { cz: 18, fx: 0, fy: 0 } },
+  { at: 'lens', p: 0.78, s: { ...HERO, rv: 0, rb: 0, cz: 9.4, fx: 0.4, arx: 2.7, gy: 1 }, m: { cz: 18, fx: 0, fy: 0 } },
+  { at: 'lens', p: 1, s: { ...HERO, rv: 0, rb: 0, cz: 9, fx: 0.4, arx: 3.3, gy: 1 }, m: { cz: 18, fx: 0, fy: 0 } },
   { at: 'credits', p: 0.2, s: { cz: 12, ...OFF } },
 ]

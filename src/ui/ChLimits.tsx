@@ -1,32 +1,30 @@
-import { Chapter, Fig, Note, Part } from './paper'
+import { Beat, Chapter, Facts, Fig, Note, Table } from './paper'
 import { Sup } from './lib'
 
-const LAWS: [string, string, string][] = [
-  ['Colorado', 'In force August 2024', 'Opt-in consent before collecting neural or biological data.'],
-  ['California', 'In force January 2025', 'Neural data is sensitive personal information. Its definition covers the central or peripheral nervous system.'],
-  ['Montana', 'In force October 2025', 'Neural data added to its genetic privacy law, express opt-in.'],
-  ['Connecticut', 'In force July 2026', 'A similar neural data law.'],
-]
-const RISKS: [string, string][] = [
-  ['It reads muscle, not mind.', 'The band measures signals your brain has already sent to your muscles. It does not read thoughts or brain waves.'],
-  ['Not everyone is average.', 'Arm shape, skin, sweat and band position change the signal. A generic model can still miss for some people, which is why personalisation helps.'],
-  ['Loose fit, weaker signal.', 'Contacts must touch skin. Try twisting and loosening the band in the lab above to see what happens.'],
-  ['Data about your body.', 'Muscle signals and wrist motion are personal data. Meta says decoding runs on the device.'],
-]
 export function ChLimits() {
   return (
-    <Chapter id="limits" n="07" kicker="Limits, privacy and the law" title="A sensor this close to your nerves raises new questions."
-      plain={<>The band does not read your mind. It reads muscles. But signals from your body are personal, and some US states now treat data from the nervous system as sensitive, with extra consent rules.</>}>
-      <Fig n={19} t="Four things to keep in mind." wide>
-        <div className="who">{RISKS.map(([h, p]) => <div key={h}><b>{h}</b><p>{p}{h.startsWith('Data') && <Sup n={2} />}{h.startsWith('Not') && <Sup n={3} />}</p></div>)}</div>
-      </Fig>
-      <Part t="The law is catching up.">
-        <p>Since 2024, several US states have passed laws that protect neural data, usually by requiring consent before it is collected and letting people delete it.<Sup n={19} /> California's definition covers the peripheral nervous system as well as the brain, which is why lawyers debate whether signals like EMG fall inside it.<Sup n={20} /></p>
-      </Part>
-      <Fig n={20} t="US states with neural data privacy laws." wide note="Summary of news and legal analysis. Not legal advice.">
-        <div className="laws">{LAWS.map(([s, d, p]) => <div key={s}><b>{s}</b><span>{d}</span><p>{p}<Sup n={19} /></p></div>)}</div>
-      </Fig>
-      <Note>This page is an independent teaching project. Signals, decoder and 3D models here are synthetic and conceptual. Nothing on this page reads your real muscles.</Note>
+    <Chapter id="limits" n="07" kicker="Limits, privacy, law" title="A sensor this close to your nerves raises new questions."
+      plain={<>The band reads muscles, not your mind. But signals from your body are personal, and some US states now treat nervous system data as sensitive.</>}>
+      <Beat n="7.1" t="What to keep in mind.">
+        <Facts items={[
+          ['Muscle, not mind', 'it reads signals your brain has already sent to your muscles.', 2],
+          ['Not everyone is average', 'a generic model can still miss for some arms. Personal tuning helps.', 3],
+          ['Fit matters', 'a loose band hears less. Twist and loosen it in the lab above.'],
+          ['Your data', 'muscle signals are personal. Meta says decoding runs on the device.', 2],
+        ]} />
+      </Beat>
+      <Beat n="7.2" t="The law is catching up.">
+        <Fig n={16} t="US states that protect neural data." note="Summary of news and legal analysis. Not legal advice.">
+          <Table head={['State', 'In force', 'What it does']} rows={[
+            ['Colorado', 'Aug 2024', <>Opt-in consent before collecting<Sup n={19} /></>],
+            ['California', 'Jan 2025', <>Sensitive data. Covers the peripheral nervous system too<Sup n={20} /></>],
+            ['Montana', 'Oct 2025', <>Express opt-in<Sup n={19} /></>],
+            ['Connecticut', 'Jul 2026', <>A similar law<Sup n={19} /></>],
+          ]} />
+        </Fig>
+        <Facts items={[['Open question', 'because California includes the peripheral nervous system, lawyers debate whether signals like EMG count.', 20]]} />
+      </Beat>
+      <Note>An independent teaching project. Signals, decoder and 3D models here are synthetic and conceptual. Nothing on this page reads your real muscles.</Note>
     </Chapter>
   )
 }
