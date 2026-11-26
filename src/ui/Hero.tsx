@@ -1,10 +1,7 @@
-import { useState } from 'react'
-import { DEMO_SEED, getConfig, store, useS } from '../store'
-import { CARDS, runTrial } from '../model/trial'
+import { useS } from '../store'
 import { GESTURE_LABEL, type Gesture } from '../model/types'
-import { Behind, Btn, Cue, goTo, Title } from './lib'
+import { Btn, Cue, Sup, Title } from './lib'
 import { fmt, LiveTraces, word } from './Figures'
-import { LensHud } from './LensHud'
 
 const ALT: Gesture[] = ['left', 'right', 'rest']
 export function Dock({ first = false }: { first?: boolean }) {
@@ -17,32 +14,31 @@ export function Dock({ first = false }: { first?: boolean }) {
   )
 }
 export function Hero() {
-  const trial = useS((s) => s.trial), playing = useS((s) => s.playing), done = useS((s) => s.eventDone), glasses = useS((s) => s.glasses)
-  const settings = useS((s) => s.settings), seen = useS((s) => s.seenSuccess), calibrated = useS((s) => s.calibrated)
-  const [ba, setBa] = useState<{ b: number; a: number } | null>(null)
-  const shifted = settings.placementAngle > 24, e = trial?.decision.event ?? null
-  const next = playing || !seen ? null
-    : !shifted ? { t: 'Now shift the band', f: () => { setBa(null); store.getState().set({ placementAngle: 42 }); store.getState().run('pinch', { seed: DEMO_SEED }) } }
-    : !calibrated ? { t: 'Teach it this position', f: () => {
-        // one new held-out pinch, scored before and after. The examples use other seeds.
-        const st = store.getState(), b = runTrial(getConfig(st, 'pinch', DEMO_SEED + 1), st.decoder).decision.scores.pinch
-        st.calibrate(Date.now() % 997); st.run('pinch', { seed: DEMO_SEED + 1 }); setBa({ b, a: store.getState().trial!.decision.scores.pinch })
-      } }
-    : { t: 'See why', f: () => goTo('skin', 0.16) }
+  const trial = useS((s) => s.trial), playing = useS((s) => s.playing), done = useS((s) => s.eventDone), run = useS((s) => s.run), n = useS((s) => s.seedCounter)
+  const e = trial?.decision.event ?? null
   return (
     <section id="try" className="film" style={{ height: '560vh' }}>
       <div className="stick">
-        <Title id="try" from={-1} to={0.12} as="h1" className="hero-title" text={'Your fingers move.\nYour wrist\ngives them away.'} />
-        <Cue id="try" from={-1} to={0.12} className="hero-foot">
-          <div className="hf-l"><Dock first /><div className="nextrow">{next ? <Btn kind="line" onClick={next.f}>{next.t}</Btn> : <p className="tiny">Interactive teaching model</p>}</div></div>
-          <div className={`hf-m ${trial ? 'on' : ''}`}><LiveTraces /></div>
-          <div className="hf-r"><LensHud />
-            <div className="verb" aria-hidden="true">{trial && done ? <div key={trial.id} className={e ? 'hit' : 'no'}><b>{word(e)}</b><span>{ba && calibrated && shifted ? `same pinch ${fmt(ba.b)}, now ${fmt(ba.a)}` : e ? `match ${fmt(trial.decision.scores[trial.decision.ranked[0]])}` : 'No confident command'}</span></div> : <p className="tiny">Illustrative glasses display</p>}</div></div>
+        <Title id="try" from={-1} to={0.1} as="h1" className="hero-title" text={'Your fingers move.\nYour wrist\ngives them away.'} />
+        <Cue id="try" from={-1} to={0.1} className="hero-foot">
+          <div className="hf-l">
+            <Btn aria-disabled={playing} onClick={() => run('pinch')}>{n === 0 ? 'Try a pinch' : 'Pinch again'}</Btn>
+            <p className="hf-say">Press it. The hand pinches, and you see what a band on that wrist would pick up.</p>
+          </div>
+          <div className={`hf-m ${trial ? 'on' : ''}`}><p className="hf-k">8 sensors around the wrist, simulated</p><LiveTraces /></div>
+          <div className="hf-r" aria-hidden="true"><p className="hf-k">The band decides</p>
+            <div className="verb">{trial && done ? <div key={trial.id} className={e ? 'hit' : 'no'}><b>{e ? word(e) : 'nothing'}</b><span>{e ? `match ${fmt(trial.decision.scores[trial.decision.ranked[0]])}` : 'not sure enough'}</span></div> : <span className="verb-wait">{playing ? 'listening' : 'waiting for a gesture'}</span>}</div></div>
         </Cue>
-        <Title id="try" from={0.2} to={0.46} className="fr-l xs dark" text={'In 2025, Meta\nput a screen\nin glasses.'} />
-        <Title id="try" from={0.27} to={0.46} className="fr-r xs dark" text={'Then it had\nto invent\nthe mouse.'} />
-        <Cue id="try" from={0.58} to={1.1} className="zk"><p className="zk-k">Mark Zuckerberg, Meta</p><h2>Meta Ray-Ban Display and Meta Neural Band, September 2025.</h2><p className="zk-h"><i />Sweep across his face</p><p className="tiny">Photo Jeff Sainlar, CC BY-SA 4.0. Glasses composited in by us.</p></Cue>
-        <div className="sr" aria-live="polite">{done && trial ? `${e ?? 'No confident command. The glasses do nothing.'} ${trial.decision.reason} Focus on ${CARDS[glasses.focus]}${glasses.selected !== null ? ', opened' : ''}. The band does not need to see your fingers. It recognises a pattern at your wrist.` : ''}</div>
+        <Cue id="try" from={0.15} to={0.52} className="zk">
+          <p className="zk-k">September 2025</p>
+          <h2>Meta put a screen inside a pair of glasses.</h2>
+          <p className="zk-s">Meta Ray-Ban Display, sold with the Meta Neural Band. Mark Zuckerberg showed both on stage.<Sup n={1} /></p>
+          <p className="zk-h"><i />Sweep across his face</p>
+          <p className="tiny">Photo Jeff Sainlar, CC BY-SA 4.0. Glasses composited in by us.</p>
+        </Cue>
+        <Title id="try" from={0.6} to={1.1} className="fr-l xs dark" text={'A screen\nyou cannot\ntouch.'} />
+        <Title id="try" from={0.66} to={1.1} className="fr-r xs dark" text={'So the mouse\nmoved to\nyour wrist.'} />
+        <div className="sr" aria-live="polite">{done && trial ? `${e ?? 'No confident command. The glasses do nothing.'} ${trial.decision.reason} The band does not need to see your fingers. It recognises a pattern at your wrist.` : ''}</div>
       </div>
     </section>
   )

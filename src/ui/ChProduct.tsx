@@ -1,6 +1,31 @@
 import { Beat, Chapter, Facts, Fig, Note, Photo, Stat, Stats, Table, Term } from './paper'
 import { Sup } from './lib'
 
+const GEST: [string, string, string, string, number][] = [
+  ['pinch', 'Pinch', 'Thumb touches the tip of the index finger.', 'Selects the card you are looking at.', 1],
+  ['swipe', 'Thumb swipe', 'Thumb slides along the side of the index finger.', 'Scrolls to the next card.', 1],
+  ['twist', 'Pinch and twist', 'Hold the pinch and turn the wrist, like a dial.', 'Turns the volume up or down.', 1],
+  ['tap', 'Tap', 'A quick tap of the thumb on the finger.', 'Clicks, like a mouse button.', 5],
+  ['write', 'Handwriting', 'Write letters with a fingertip on any surface.', 'Types a reply. Announced for later.', 1],
+]
+/** Each gesture as a card: the hand, then the effect in the lens. */
+function Gestures() {
+  return (
+    <ol className="gest">{GEST.map(([k, n, hand, eff, s], i) => (
+      <li key={k}>
+        <p className="g-n"><span>{i + 1}</span>{n}</p>
+        <div className={`g-scr g-${k}`} aria-hidden="true">
+          {k === 'pinch' && <><i /><i className="on" /><i /></>}
+          {k === 'swipe' && <div className="g-row"><i /><i /><i /><i /><i /></div>}
+          {k === 'twist' && <><b className="g-vol"><em /></b><span className="g-lbl">volume</span></>}
+          {k === 'tap' && <span className="g-btn">OK</span>}
+          {k === 'write' && <span className="g-txt">on my way</span>}
+        </div>
+        <dl><div><dt>Your hand</dt><dd>{hand}</dd></div><div><dt>In the lens</dt><dd>{eff}<Sup n={s} /></dd></div></dl>
+      </li>
+    ))}</ol>
+  )
+}
 export function ChProduct() {
   return (
     <Chapter id="product" n="02" kicker="The product" title="Two devices. One shows, one listens."
@@ -41,15 +66,12 @@ export function ChProduct() {
           ['Size of the brain', 'Not published', <>Pod 25.9 × 35 × 14.3 mm<Sup n={5} /></>],
         ]} />
       </Fig>
-      <Beat n="2.3" t="Five gestures run everything.">
-        <Fig n={6} t="The gestures, next to a hand making the first one." note="Gestures as announced for the September 2025 launch.">
-        <div className="split">
-          <Photo src="./img/fig/semg.webp" alt="A hand mid-pinch wearing Meta's research EMG wristband" credit="Meta research wristband. Photo: Meta" />
-          <Table head={['Gesture', 'It does']} rows={[
-            ['Pinch', <>Select, open, play<Sup n={1} /></>], ['Thumb swipe', <>Scroll, next<Sup n={1} /></>], ['Pinch and twist', <>Volume<Sup n={1} /></>], ['Tap', <>Click<Sup n={5} /></>], ['Handwriting', <>Type, announced for later<Sup n={1} /></>],
-          ]} />
-        </div>
+      <Beat n="2.3" t="Five small moves run everything.">
+        <Facts items={[['How to read it', 'each card shows what your hand does, and what you would see change in the lens.']]} />
+        <Fig n={6} t="The five gestures, and what each one does on the glasses." note="Gestures as announced for the September 2025 launch. The small screens are our sketches of the effect, not Meta's interface.">
+          <Gestures />
         </Fig>
+        <Facts items={[['Why so small', 'each move uses the same muscles as a big one, so the band still feels it with your hand resting on your leg or in a pocket.', 2]]} />
       </Beat>
       <Note>Sold only after an in-store fitting, and the band only works with these glasses for now.<Sup n={2} /><Sup n={5} /></Note>
     </Chapter>

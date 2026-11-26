@@ -36,14 +36,15 @@ const ROWS: [string, React.ReactNode, string][] = [
 export function Credits() {
   return (
     <section id="credits" className="credits">
-      <div className="cr">
-        <div className="context"><img className="cr-photo" src="./img/real/demo.webp" alt="Mark Zuckerberg in glasses, pinching, wearing the band" loading="lazy" decoding="async" /><p className="tiny">Meta introduced its display glasses and Neural Band in September 2025.<Sup n={1} /> Press photograph. No endorsement implied.</p></div>
-        <div className="cr-list">
-          <details open><summary>Sources</summary><ol className="src">{SOURCES.map(([t, by, u, s], i) => <li key={u} id={`source-${i + 1}`} tabIndex={-1}><a href={u} target="_blank" rel="noreferrer">{t}</a><span>{by}. {s}</span></li>)}</ol></details>
-          <details><summary>Research and this page</summary><table><thead><tr><th scope="col"> </th><th scope="col">Published</th><th scope="col">Here</th></tr></thead><tbody>{ROWS.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></details>
-          <details><summary>Limits</summary><ul className="limits">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul></details>
-          <details><summary>Credits</summary><p className="tiny">Global Virtual Hackathon 2026. Independent, not affiliated with Meta, Ray-Ban or EssilorLuxottica. Hand mesh: WebXR generic hand, MIT, Amazon. Type: Unbounded and Host Grotesk, SIL OFL. Portrait: Jeff Sainlar, Meta, <a href="https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025).jpg" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped, toned, and composited with a product photograph of the glasses; our version is shared under the same licence. Product, lifestyle and research wristband photographs: Meta press images. Conference photograph: press. Press image rights to be confirmed before publication. No endorsement implied.</p></details>
-        </div>
+      <header className="cr-top">
+        <div className="cr-intro"><p className="cr-k">Sources and credits</p><h2>Every number on this page points here.</h2><p>{SOURCES.length} sources. Each small number in the text links to one of them.</p></div>
+        <figure className="cr-fig"><img className="cr-photo" src="./img/real/demo.webp" alt="Mark Zuckerberg in glasses, pinching, wearing the band" loading="lazy" decoding="async" /><figcaption className="tiny">Meta introduced its display glasses and Neural Band in September 2025.<Sup n={1} /> Press photograph. No endorsement implied.</figcaption></figure>
+      </header>
+      <ol className="src">{SOURCES.map(([t, by, u, s], i) => <li key={u} id={`source-${i + 1}`} tabIndex={-1}><a href={u} target="_blank" rel="noreferrer">{t}</a><span>{by}. {s}</span></li>)}</ol>
+      <div className="cr-more">
+        <div><h3>Research and this page</h3><table><thead><tr><th scope="col"> </th><th scope="col">Published</th><th scope="col">Here</th></tr></thead><tbody>{ROWS.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+        <div><h3>Limits</h3><ul className="limits">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul></div>
+        <div><h3>Credits</h3><p className="tiny">Global Virtual Hackathon 2026. Independent, not affiliated with Meta, Ray-Ban or EssilorLuxottica. Hand mesh: WebXR generic hand, MIT, Amazon. Type: Unbounded and Host Grotesk, SIL OFL. Portrait: Jeff Sainlar, Meta, <a href="https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025).jpg" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>, cropped, toned, and composited with a product photograph of the glasses; our version is shared under the same licence. Product, lifestyle and research wristband photographs: Meta press images. Conference photograph: press. Forearm anatomy: Gray's Anatomy, public domain. Press image rights to be confirmed before publication. No endorsement implied.</p></div>
       </div>
       <button className="again" onClick={() => goTo('try')}>again</button>
     </section>

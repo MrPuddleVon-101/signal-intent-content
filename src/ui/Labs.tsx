@@ -11,7 +11,7 @@ export function Slider({ label, min, max, step, value, onChange, show }: { label
 }
 export function Say({ t, big = true }: { t: Trial; big?: boolean }) {
   const e = t.decision.event
-  return <p className={`say ${big ? '' : 'sm'}`} key={`${e}`}><b className={e ? '' : 'no'}>{word(e)}</b><span>{fmt(Math.max(t.decision.scores.pinch, t.decision.scores.left, t.decision.scores.right))}</span></p>
+  return <p className={`say ${big ? '' : 'sm'}`} key={`${e}`}><b className={e ? '' : 'no'}>{e ? word(e) : 'no command'}</b><span>match {fmt(Math.max(t.decision.scores.pinch, t.decision.scores.left, t.decision.scores.right))}</span></p>
 }
 const DEMOS = 12
 /** Break it, then repair it, in one view. */
@@ -34,6 +34,7 @@ export function BreakLab() {
     setFly(1); setTimeout(done, 1500)
   }
   const result = after ?? now
+  const ok = result.decision.event !== null, step = same ? 0 : tpl ? 3 : ok ? 1 : 2
   return (
     <section id="break" className="lab">
       <div className="lab-stick">
@@ -44,14 +45,18 @@ export function BreakLab() {
           onKeyDown={(e) => { const d = { ArrowRight: 3, ArrowUp: 3, ArrowLeft: -3, ArrowDown: -3 }[e.key]; if (d) { e.preventDefault(); change({ placementAngle: Math.max(0, Math.min(45, settings.placementAngle + d)) }) } }}><span>Drag to twist</span></div>
         <div className="bench">
           <Title id="break" from={-0.4} to={9} text={'Now move the band.'} className="flow" />
+          <p className="b-lead">Bands slip round the wrist. When this one turns, its sensors sit over different muscles, so the same pinch looks different and may stop being recognised.</p>
+          <ol className="b-steps">{['Twist the band', 'Watch the match drop', 'Teach it a few new pinches'].map((x, i) => <li key={x} className={step === i ? 'on' : step > i ? 'done' : ''}><span>{i + 1}</span>{x}</li>)}</ol>
           <div className="pair">
-            <figure><Iris features={base.decision.features} label="Pinch, fitted: contacts around the circle, time outward." /><Say t={base} /><figcaption>Fitted</figcaption></figure>
+            <figure><figcaption>Where it was trained</figcaption><Iris features={base.decision.features} label="Pinch, fitted: contacts around the circle, time outward." /><Say t={base} /></figure>
             <figure className={fly && !tpl ? 'learning' : ''}>
+              <figcaption>{same ? 'As worn now: same place' : `As worn now: twisted ${settings.placementAngle}°${settings.contactQuality < 0.99 ? ', loose' : ''}`}</figcaption>
               <Iris features={now.decision.features} label="The same pinch as worn now." />
               {fly > 0 && !tpl && <div className="orbit" aria-hidden="true">{demos.slice(0, DEMOS).map((d, i) => <span key={i} style={{ '--a': `${i * 30}deg`, '--d': `${i * 70}ms` } as never}><Iris features={featureOfExample(d.recording)} label="" /></span>)}</div>}
-              <Say t={result} /><figcaption>{after ? `Taught, was ${fmt(now.decision.scores.pinch)}` : 'As worn'}</figcaption>
+              <Say t={result} />{after && <span className="b-was">was {fmt(now.decision.scores.pinch)} before teaching</span>}
             </figure>
           </div>
+          <p className="b-key">Each ring is the fingerprint of one pinch: the 8 sensors go round the circle, time runs outward, brighter means stronger. The word under it is what the band would send.</p>
           <div className="ctl">
             <Slider label="Twist" min={0} max={45} step={1} value={settings.placementAngle} onChange={(x) => change({ placementAngle: x })} show={`${settings.placementAngle}°`} />
             <Slider label="Loosen" min={0} max={0.9} step={0.05} value={1 - settings.contactQuality} onChange={(x) => change({ contactQuality: 1 - x })} show={`${Math.round((1 - settings.contactQuality) * 100)}%`} />

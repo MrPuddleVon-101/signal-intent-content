@@ -93,5 +93,5 @@ export function verdict(t: Trial): { word: string; mark: string; kind: 'ok' | 'm
 export function explain(a: Trial, b: Trial) {
   const diffs = Array.from({ length: 8 }, (_, c) => { let d = 0; for (let k = 0; k < WINDOWS; k++) d += b.decision.features[c * WINDOWS + k] - a.decision.features[c * WINDOWS + k]; return { c, d: d / WINDOWS } }).sort((x, y) => Math.abs(y.d) - Math.abs(x.d))
   const ga = a.decision.ranked[0], g = ga === 'rest' ? a.decision.ranked[1] : ga
-  return `${diffs.slice(0, 2).map((x) => `S${x.c + 1} ${x.d < 0 ? 'fell' : 'rose'} by ${Math.abs(x.d).toFixed(2)}`).join(', ')} (log activity). Match to ${GESTURE_LABEL[g]} went from ${fmt(a.decision.scores[g])} to ${fmt(b.decision.scores[g])}.`
+  return `Biggest change: ${diffs.slice(0, 2).map((x) => `sensor S${x.c + 1} ${x.d < 0 ? 'weaker' : 'stronger'} by ${Math.abs(x.d).toFixed(2)}`).join(', ')}. Match to ${GESTURE_LABEL[g]}: ${fmt(a.decision.scores[g])} in A, ${fmt(b.decision.scores[g])} in B.`
 }

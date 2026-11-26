@@ -4,26 +4,40 @@ import { GESTURES, GESTURE_LABEL } from '../model/types'
 import { Bars, Beat, Chapter, Facts, Fig, Note, Stat, Stats, Term } from './paper'
 import { Sup } from './lib'
 import { Dock } from './Hero'
-import { fmt, word } from './Figures'
+import { fmt, verdict, word } from './Figures'
 
 const PHASE_C: Record<string, string> = { Ready: '#c5c9d2', Candidate: '#8fa4ff', Fired: '#2f5bff', Cooldown: '#0d0e11' }
-/** The recipe, live, with the computational-thinking idea behind each step. */
+/** The recipe, live, with the computational-thinking idea behind each step and a plain sentence for the result. */
 function LivePipeline() {
-  const trial = useS((s) => s.trial), idle = useS((s) => s.idle), thr = useS((s) => s.decoder.threshold)
-  const t = trial ?? idle, d = t.decision, n = t.recording.samples[0].length, best = d.ranked[0]
-  const steps: [string, string, string, string][] = [
-    ['Record', 'Decomposition', `${CHANNELS} contacts × ${n.toLocaleString('en-US')} samples`, `${(CHANNELS * n).toLocaleString('en-US')}`],
-    ['Clean', 'Decomposition', 'cut below 20 Hz', 'wobble out'],
-    ['Measure', 'Abstraction', '4 windows × 8 contacts', `${d.features.length}`],
-    ['Compare', 'Pattern recognition', `closest: ${GESTURE_LABEL[best]}`, fmt(d.scores[best])],
-    ['Decide', 'Algorithm', `needs ${thr.toFixed(2)}, 3 steady checks`, d.event ? word(d.event) : 'nothing'],
+  const trial = useS((s) => s.trial), idle = useS((s) => s.idle), thr = useS((s) => s.decoder.threshold), done = useS((s) => s.eventDone), playing = useS((s) => s.playing)
+  const t = trial ?? idle, d = t.decision, n = t.recording.samples[0].length, best = d.ranked[0], top = d.scores[best]
+  const steps: [string, string, string, string, string][] = [
+    ['Record', 'Decomposition', 'Each of 8 sensors measures the voltage on your skin, 1,000 times a second.', `${(CHANNELS * n).toLocaleString('en-US')}`, `numbers: ${CHANNELS} sensors × ${n.toLocaleString('en-US')}`],
+    ['Clean', 'Decomposition', 'Throw away slow wobble caused by the arm moving.', '< 20 Hz', 'removed'],
+    ['Measure', 'Abstraction', 'Keep only how hard each sensor fired, in 4 slices of time.', `${d.features.length}`, 'numbers left'],
+    ['Compare', 'Pattern recognition', 'Which known gesture does this summary look most like?', GESTURE_LABEL[best], `match ${fmt(top)}`],
+    ['Decide', 'Algorithm', `Click only if the best match beats ${thr.toFixed(2)} on 3 checks in a row.`, d.event ? word(d.event) : 'nothing', d.event ? 'sent to the glasses' : 'no command sent'],
   ]
+  let out = 'Pick a move above. The five steps will run on it.'
+  if (trial && playing && !done) out = 'Running the five steps...'
+  else if (trial) {
+    const want = trial.config.requestedGesture, asked = want === 'rest' ? 'Rest (hand still)' : GESTURE_LABEL[want], v = verdict(trial)
+    out = v.kind === 'ok'
+      ? (d.event ? `You asked for ${asked}. Closest match: ${GESTURE_LABEL[best]} at ${fmt(top)}, above the ${thr.toFixed(2)} bar, so the glasses receive "${word(d.event)}". Correct.` : `You asked for ${asked}. No gesture matched well enough, so nothing is sent. Correct: a still hand should do nothing.`)
+      : v.kind === 'miss' ? `You asked for ${asked}, but the match stayed below ${thr.toFixed(2)}. Nothing is sent: a missed click.`
+      : v.kind === 'false' ? `You asked for ${asked}, yet a command fired. A false click.`
+      : `You asked for ${asked}, but it heard ${GESTURE_LABEL[best]}. The wrong command.`
+  }
   return (
     <div className="pipe">
-      <ol>{steps.map(([a, ct, b, c], i) => <li key={a}><span className="p-ct">{ct}</span><b>{i + 1}. {a}</b><em>{c}</em><span className="p-d">{b}</span></li>)}</ol>
-      <div className="phases" role="img" aria-label="How the decision state changed during the trial">{d.frames.map((f, i) => <i key={i} style={{ background: PHASE_C[f.phase] }} />)}</div>
-      <div className="legend-row">{Object.entries(PHASE_C).map(([k, c]) => <span key={k}><i style={{ background: c }} />{k}</span>)}<span className="lr-r">time →</span></div>
-      <div className="p-foot"><Dock /><div className="scores-row">{GESTURES.map((g) => <span key={g} className={g === best ? 'on' : ''}><b>{fmt(d.scores[g])}</b>{GESTURE_LABEL[g]}</span>)}</div></div>
+      <div className="p-try"><p className="p-q"><span>Start here</span>Pick a move to simulate</p><Dock /><p className="p-hint">We generate 1.6 seconds of made-up wrist signal for that move. Rest means the hand stays still.</p></div>
+      <ol>{steps.map(([a, ct, q, v, sub], i) => <li key={a}><span className="p-ct">{ct}</span><b>{i + 1}. {a}</b><span className="p-d">{q}</span><em>{v}</em><span className="p-sub">{sub}</span></li>)}</ol>
+      <p className={`p-out ${trial && done ? verdict(trial).kind : ''}`} aria-live="polite">{out}</p>
+      <div className="p-foot">
+        <div><p className="p-k">Match with each known gesture, 1.00 is perfect</p><div className="scores-row">{GESTURES.map((g) => <span key={g} className={g === best ? 'on' : ''}><b>{fmt(d.scores[g])}</b>{GESTURE_LABEL[g]}</span>)}</div></div>
+        <div className="p-ph"><p className="p-k">Decoder state over the 1.6 s</p><div className="phases" role="img" aria-label="How the decision state changed during the trial">{d.frames.map((f, i) => <i key={i} style={{ background: PHASE_C[f.phase] }} />)}</div>
+          <div className="legend-row">{Object.entries(PHASE_C).map(([k, c]) => <span key={k}><i style={{ background: c }} />{k}</span>)}</div></div>
+      </div>
     </div>
   )
 }
@@ -37,7 +51,7 @@ export function ChCompute() {
           ['Pattern', 'that summary is compared with what each gesture usually looks like.'],
           [<Term w="State machine">a rule book with a few states and clear rules for moving between them. It stops one pinch from firing twice.</Term>, 'fires only when the match is strong and steady.'],
         ]} />
-        <Fig n={10} t="Press a gesture and watch each step turn your signal into a decision." note="Synthetic signals and a deliberately simple classifier, built for teaching. Not Meta's algorithm. The coloured strip shows the decision state over the 1.6 s trial.">
+        <Fig n={10} t="Try it: pick a move, then read the five steps left to right." note="Synthetic signals and a deliberately simple classifier, built for teaching. Not Meta's algorithm.">
           <LivePipeline />
         </Fig>
       </Beat>
